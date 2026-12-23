@@ -20,7 +20,7 @@ trap cleanup EXIT
 pg createdb -U plausible plausible_restore_check
 pg pg_restore -U plausible --exit-on-error -d plausible_restore_check < "$dir/postgres.dump"
 dc exec -T analytics-clickhouse mkdir -p /var/lib/clickhouse/backups
-dc cp -q "$dir/clickhouse.zip" "analytics-clickhouse:/var/lib/clickhouse/backups/$zip"
+dc cp "$dir/clickhouse.zip" "analytics-clickhouse:/var/lib/clickhouse/backups/$zip"
 dc exec -T analytics-clickhouse chown clickhouse:clickhouse "/var/lib/clickhouse/backups/$zip"
 ch "RESTORE DATABASE plausible_events AS plausible_events_restore_check FROM File('$zip')" > /dev/null
 for db in plausible plausible_restore_check; do

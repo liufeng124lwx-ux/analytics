@@ -12,3 +12,7 @@ Pushing to `custom` builds `ghcr.io/<owner>/analytics:<commit sha>` (community e
 - `master` follows upstream; merge it into `custom` to update.
 - `provision.sh <domain>` creates the admin, site, goals, allowed properties and Stats API key from
   `sites/<domain>.json`. Add new events there and run it again.
+- Shared Caddy: the config file inside the container can be stale, because a file bind mount keeps
+  the old inode when the host file is replaced. Never reload from the container's
+  `/etc/caddy/Caddyfile`. Copy the current host file in, validate and reload that copy, and compare
+  every hostname in the *running* config (admin API) before and after.
