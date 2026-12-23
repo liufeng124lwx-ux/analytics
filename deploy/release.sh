@@ -6,6 +6,6 @@ tag=${1:?commit sha}
 case $tag in *[!0-9a-f]*) echo "not a commit sha: $tag" >&2; exit 2;; esac
 host=${DEPLOY_HOST:?}
 cd "$(dirname "$0")"
-tar -cf - compose.yml clickhouse backup.sh restore-check.sh activate.sh |
+tar -cf - compose.yml clickhouse backup.sh restore-check.sh activate.sh provision.sh provision.exs sites |
   ssh "$host" 'sudo tar --no-same-owner -C /opt/analytics -xf -'
 ssh "$host" "sudo sh /opt/analytics/activate.sh $tag"

@@ -10,3 +10,5 @@ Pushing to `custom` builds `ghcr.io/<owner>/analytics:<commit sha>` (community e
   same disk. `restore-check.sh` proves the newest backup restores.
 - `env.example` lists the server-side env files. Never commit real values.
 - `master` follows upstream; merge it into `custom` to update.
+- `provision.sh <domain>` creates the admin, site, goals, allowed properties and Stats API key from
+  `sites/<domain>.json`. Add new events there and run it again.

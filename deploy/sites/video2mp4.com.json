@@ -1,0 +1,19 @@
+{
+  "domain": "video2mp4.com",
+  "timezone": "America/New_York",
+  "goals": [
+    "url_submit", "url_invalid", "resolve_ok", "resolve_fail", "result",
+    "download_start", "download_done", "download_fail",
+    "upsell_buy", "upsell_signup", "upsell_long",
+    "pricing_view", "buy_click", "waiver_needed", "checkout_start", "checkout_fail", "purchase",
+    "transcript_offer", "transcript_click", "transcribe_start", "transcribe_done", "transcribe_fail",
+    "transcript_export", "transcript_copy",
+    "convert_start", "convert_done", "convert_fail",
+    "feedback_open", "feedback_sent"
+  ],
+  "props": [
+    "platform", "tier", "source", "reason", "host", "kind", "height", "long", "hours", "cached",
+    "code", "detail", "stage", "moved", "surface", "action", "from", "to", "mode", "product",
+    "currency", "revenue", "minutes", "format", "chars"
+  ]
+}
