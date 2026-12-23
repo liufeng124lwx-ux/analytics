@@ -1,0 +1,72 @@
+# Service names keep the "analytics-" prefix: analytics-app also joins the shared
+# proxy network, where a plain "app" or "postgres" would collide with other projects.
+name: analytics
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+services:
+  analytics-app:
+    image: ${IMAGE:?}:${TAG:?}
+    command: run
+    env_file: [/opt/analytics/app.env]
+    volumes: ["app_data:/var/lib/plausible"]
+    networks: [internal, edge]
+    depends_on:
+      analytics-postgres: { condition: service_healthy }
+      analytics-clickhouse: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8000/api/system/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    mem_limit: 1g
+    ulimits: { nofile: 65535 }
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    logging: *logging
+
+  analytics-postgres:
+    image: postgres:18-alpine
+    env_file: [/opt/analytics/postgres.env]
+    volumes: ["postgres_data:/var/lib/postgresql"]
+    networks: [internal]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U plausible -d plausible"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    mem_limit: 512m
+    restart: unless-stopped
+    logging: *logging
+
+  analytics-clickhouse:
+    image: clickhouse/clickhouse-server:25.11.5.8-alpine
+    env_file: [/opt/analytics/clickhouse.env]
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./clickhouse/config.xml:/etc/clickhouse-server/config.d/analytics.xml:ro
+      - ./clickhouse/users.xml:/etc/clickhouse-server/users.d/analytics.xml:ro
+    networks: [internal]
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    mem_limit: 2g
+    ulimits: { nofile: 262144 }
+    restart: unless-stopped
+    logging: *logging
+
+networks:
+  internal:
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:?}
+
+volumes:
+  app_data:
+  postgres_data:
+  clickhouse_data:

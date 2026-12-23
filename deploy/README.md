@@ -1,0 +1,12 @@
+# Self-hosted deployment
+
+Pushing to `custom` builds `ghcr.io/<owner>/analytics:<commit sha>` (community edition, amd64).
+
+    DEPLOY_HOST=<ssh alias> deploy/release.sh <commit sha>
+
+- Roll back: run the same command with the older sha. Database migrations are not reversed; if the
+  older version cannot run on the newer schema, restore the backup taken just before the release.
+- `backup.sh` runs daily from cron on the server and before each release, and keeps 7 days on the
+  same disk. `restore-check.sh` proves the newest backup restores.
+- `env.example` lists the server-side env files. Never commit real values.
+- `master` follows upstream; merge it into `custom` to update.
