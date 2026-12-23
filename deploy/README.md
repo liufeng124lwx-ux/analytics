@@ -16,3 +16,6 @@ Pushing to `custom` builds `ghcr.io/<owner>/analytics:<commit sha>` (community e
   the old inode when the host file is replaced. Never reload from the container's
   `/etc/caddy/Caddyfile`. Copy the current host file in, validate and reload that copy, and compare
   every hostname in the *running* config (admin API) before and after.
+- `monitor/` sends a daily report and hourly alerts to a Feishu group bot; thresholds are in
+  `sites/<domain>.json`. Turn it on with `ssh -t <host> 'sudo bash /opt/analytics/monitor/setup-feishu.sh'`.
+  It runs on the same server, so it cannot report that the whole server is down.

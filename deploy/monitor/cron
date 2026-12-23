@@ -1,0 +1,3 @@
+# Server time is China Standard Time.
+0 9 * * * root cd /opt/analytics && python3 monitor/monitor.py daily >> monitor.log 2>&1
+7 * * * * root cd /opt/analytics && python3 monitor/monitor.py hourly >> monitor.log 2>&1

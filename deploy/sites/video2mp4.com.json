@@ -15,5 +15,27 @@
     "platform", "tier", "source", "reason", "host", "kind", "height", "long", "hours", "cached",
     "code", "detail", "stage", "moved", "surface", "action", "from", "to", "mode", "product",
     "currency", "revenue", "minutes", "format", "chars"
-  ]
+  ],
+  "monitor": {
+    "funnel": [
+      ["url_submit", "提交链接"], ["resolve_ok", "解析成功"], ["download_start", "开始下载"],
+      ["download_done", "下载完成"], ["buy_click", "点击购买"]
+    ],
+    "rates": [
+      { "key": "resolve", "label": "解析失败率", "bad": "resolve_fail",
+        "total": ["resolve_ok", "resolve_fail"], "max": 0.35, "hourly": true },
+      { "key": "download", "label": "下载失败率", "bad": "download_fail",
+        "total": ["download_start"], "max": 0.2, "hourly": true },
+      { "key": "invalid", "label": "无效链接占比", "bad": "url_invalid",
+        "total": ["url_submit", "url_invalid"], "max": 0.65, "hourly": false }
+    ],
+    "problems": [
+      ["url_invalid", "无效链接", ["reason"]],
+      ["resolve_fail", "解析失败", ["platform", "code"]],
+      ["download_fail", "下载失败", ["platform", "code"]]
+    ],
+    "min_sample": 20,
+    "rate_window_hours": 6,
+    "silent_hours": 3
+  }
 }
